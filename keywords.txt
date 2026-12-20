@@ -3,10 +3,14 @@ Adafruit_ADS1115	KEYWORD1
 begin	KEYWORD2
 readADC_SingleEnded	KEYWORD2
 readADC_Differential_0_1	KEYWORD2
+readADC_Differential_0_3	KEYWORD2
+readADC_Differential_1_3	KEYWORD2
 readADC_Differential_2_3	KEYWORD2
 startComparator_SingleEnded	KEYWORD2
 getLastConversionResults	KEYWORD2
-getFsRange	KEYWORD1
+startADCReading	KEYWORD2
+conversionComplete	KEYWORD2
+getFsRange	KEYWORD2
 computeVolts	KEYWORD2
 setGain	KEYWORD2
 getGain	KEYWORD2
