@@ -25,20 +25,17 @@ void setup(void)
 
   if (!ads.begin()) {
     Serial.println("Failed to initialize ADS.");
-    while (1);
-  }}
+    while (1) {
+      delay(100);
+    }
+  }
+}
 
 void loop(void)
 {
-  int16_t results;
+  int16_t results = ads.readADC_Differential_0_1();
 
-  /* Be sure to update this value based on the IC and the gain settings! */
-  float   multiplier = 3.0F;    /* ADS1015 @ +/- 6.144V gain (12-bit results) */
-  //float multiplier = 0.1875F; /* ADS1115  @ +/- 6.144V gain (16-bit results) */
-
-  results = ads.readADC_Differential_0_1();
-
-  Serial.print("Differential: "); Serial.print(results); Serial.print("("); Serial.print(results * multiplier); Serial.println("mV)");
+  Serial.print("Differential: "); Serial.print(results); Serial.print("("); Serial.print(ads.computeVolts(results)); Serial.println("V)");
 
   delay(1000);
 }
