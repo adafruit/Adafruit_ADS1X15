@@ -487,12 +487,11 @@ bool Adafruit_ADS1X15::waitForConversion() {
 /**************************************************************************/
 int16_t Adafruit_ADS1X15::readADC(uint16_t mux) {
   m_error = false;
-  uint16_t config = ADS1X15_REG_CONFIG_CQUE_NONE |
-                    ADS1X15_REG_CONFIG_CLAT_NONLAT |
-                    ADS1X15_REG_CONFIG_CPOL_ACTVLOW |
-                    ADS1X15_REG_CONFIG_CMODE_TRAD |
-                    ADS1X15_REG_CONFIG_MODE_SINGLE |
-                    ADS1X15_REG_CONFIG_OS_SINGLE | mux | m_gain | m_dataRate;
+  uint16_t config =
+      ADS1X15_REG_CONFIG_CQUE_NONE | ADS1X15_REG_CONFIG_CLAT_NONLAT |
+      ADS1X15_REG_CONFIG_CPOL_ACTVLOW | ADS1X15_REG_CONFIG_CMODE_TRAD |
+      ADS1X15_REG_CONFIG_MODE_SINGLE | ADS1X15_REG_CONFIG_OS_SINGLE | mux |
+      m_gain | m_dataRate;
   if (!writeRegister(ADS1X15_REG_POINTER_CONFIG, config)) {
     return ADS1X15_READ_ERROR;
   }

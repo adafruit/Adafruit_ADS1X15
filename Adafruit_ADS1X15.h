@@ -16,10 +16,10 @@
 #ifndef __ADS1X15_H__
 #define __ADS1X15_H__
 
-#include <stdint.h>
 #include <Adafruit_I2CDevice.h>
 #include <Arduino.h>
 #include <Wire.h>
+#include <stdint.h>
 
 /*=========================================================================
     I2C ADDRESS/BITS
@@ -70,7 +70,7 @@ constexpr uint16_t MUX_BY_CHANNEL[] = {
     ADS1X15_REG_CONFIG_MUX_SINGLE_1, ///< Single-ended AIN1
     ADS1X15_REG_CONFIG_MUX_SINGLE_2, ///< Single-ended AIN2
     ADS1X15_REG_CONFIG_MUX_SINGLE_3  ///< Single-ended AIN3
-}; ///< MUX config by channel
+};                                   ///< MUX config by channel
 
 #define ADS1X15_REG_CONFIG_PGA_MASK (0x0E00)   ///< PGA Mask
 #define ADS1X15_REG_CONFIG_PGA_6_144V (0x0000) ///< +/-6.144V range = Gain 2/3
@@ -153,10 +153,10 @@ class Adafruit_ADS1X15 {
 protected:
   // Instance-specific properties
   Adafruit_I2CDevice m_i2c_dev{ADS1X15_ADDRESS, &Wire}; ///< I2C bus device
-  uint8_t m_bitShift = 0;               ///< bit shift amount
-  adsGain_t m_gain = GAIN_TWOTHIRDS;    ///< ADC gain
-  uint16_t m_dataRate = 0;              ///< Data rate
-  bool m_error = false;                 ///< Last I/O operation failed
+  uint8_t m_bitShift = 0;                               ///< bit shift amount
+  adsGain_t m_gain = GAIN_TWOTHIRDS;                    ///< ADC gain
+  uint16_t m_dataRate = 0;                              ///< Data rate
+  bool m_error = false;                      ///< Last I/O operation failed
   float m_voltsPerCount = 6.144f / 32768.0f; ///< Cached volts per count
 
 public:
