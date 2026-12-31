@@ -40,7 +40,9 @@ void setup(void)
 
   if (!ads.begin()) {
     Serial.println("Failed to initialize ADS.");
-    while (1);
+    while (1) {
+      delay(100);
+    }
   }
 
   pinMode(READY_PIN, INPUT);

@@ -19,11 +19,15 @@
 #include <Adafruit_I2CDevice.h>
 #include <Arduino.h>
 #include <Wire.h>
+#include <stdint.h>
 
 /*=========================================================================
     I2C ADDRESS/BITS
     -----------------------------------------------------------------------*/
 #define ADS1X15_ADDRESS (0x48) ///< 1001 000 (ADDR = GND)
+
+/// Value returned by blocking reads and getLastConversionResults() on error
+#define ADS1X15_READ_ERROR ((int16_t)INT16_MIN)
 /*=========================================================================*/
 
 /*=========================================================================
@@ -148,10 +152,12 @@ typedef enum {
 class Adafruit_ADS1X15 {
 protected:
   // Instance-specific properties
-  Adafruit_I2CDevice *m_i2c_dev = NULL; ///< I2C bus device
-  uint8_t m_bitShift;                   ///< bit shift amount
-  adsGain_t m_gain;                     ///< ADC gain
-  uint16_t m_dataRate;                  ///< Data rate
+  Adafruit_I2CDevice m_i2c_dev{ADS1X15_ADDRESS, &Wire}; ///< I2C bus device
+  uint8_t m_bitShift = 0;                               ///< bit shift amount
+  adsGain_t m_gain = GAIN_TWOTHIRDS;                    ///< ADC gain
+  uint16_t m_dataRate = 0;                              ///< Data rate
+  bool m_error = false;                      ///< Last I/O operation failed
+  float m_voltsPerCount = 6.144f / 32768.0f; ///< Cached volts per count
 
 public:
   bool begin(uint8_t i2c_addr = ADS1X15_ADDRESS, TwoWire *wire = &Wire);
@@ -173,10 +179,14 @@ public:
 
   bool conversionComplete();
 
+  bool lastError();
+
 private:
-  void writeRegister(uint8_t reg, uint16_t value);
-  uint16_t readRegister(uint8_t reg);
-  uint8_t buffer[3];
+  bool writeRegister(uint8_t reg, uint16_t value);
+  bool readRegister(uint8_t reg, uint16_t *value);
+  uint32_t conversionTimeMs();
+  bool waitForConversion();
+  int16_t readADC(uint16_t mux);
 };
 
 /**************************************************************************/
